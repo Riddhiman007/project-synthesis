@@ -32,7 +32,7 @@ impl Sensor {
         let ac_ir = self.ir.ac() as u32;
         let dc_ir = self.ir.dc() as u32;
         // calculate min max to get heartbeat
-        self.beat_detector.update(dc_ir);
+        // self.beat_detector.update(dc_ir);
         self.r = (ac_red.saturating_mul(dc_ir)).saturating_div(dc_red.saturating_mul(ac_ir));
     }
 

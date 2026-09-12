@@ -12,6 +12,10 @@ mod millis;
 mod sensor;
 
 const LCD_ADDRESS:u8 = 0x27;
+/// alpha = 224/256
+const NUMERATOR_ALPHA: u8 = 224;
+/// 256 - NUMERATOR_ALPHA
+const ONE_MINUS_NUMERATOR_ALPHA: u8 = 32;
 type Console = arduino_hal::hal::usart::Usart0<arduino_hal::DefaultClock>;
 static CONSOLE: interrupt::Mutex<RefCell<Option<Console>>> =
     interrupt::Mutex::new(RefCell::new(None));
@@ -50,7 +54,7 @@ static CONSOLE: interrupt::Mutex<RefCell<Option<Console>>> =
         let mut sensor_calc = Sensor::init();
 
         let mut sensor = max3010x::Max3010x::new_max30102(embedded_hal_bus::i2c::RefCellDevice::new(&i2c_ref));
-        let res = sensor.get_revision_id().inspect_err(oximeter_handler).unwrap();
+        let res = sensor.get_revision_id().inspect_err(oximeter_error_handler).unwrap();
         let mut oximeter = sensor.into_oximeter().unwrap();
         oximeter.clear_fifo();
         println!( "{}", res);
@@ -58,15 +62,15 @@ static CONSOLE: interrupt::Mutex<RefCell<Option<Console>>> =
         oximeter.set_adc_range(max3010x::AdcRange::Fs16k);
         oximeter.set_sampling_rate(max3010x::SamplingRate::Sps50);
         oximeter.set_pulse_width(max3010x::LedPulseWidth::Pw411);
-        // let mut counter = 0;
-        // oximeter.set_fifo_almost_full_level_interrupt()
-        loop {
-            // ufmt::uwriteln!(&mut serial , "help");
-            // ufmt::uwriteln!(&mut serial, "millis: {}", millis());
             let mut data = [0u32;2];
-            oximeter.read_fifo(&mut data);
-            // sensor_calc.update(data[1], data[0]);
-            println!( "red: {} ir: {}", data[0], data[1]);
+
+        loop {
+            let prev_data = data.clone();
+            oximeter.read_fifo(&mut data).inspect_err(oximeter_error_handler).expect("Failed to read data");
+           let value = (data[0] * 224
+               + 32* prev_data[0])
+               /256;
+            println!( "red: {}", value);
 
 
             arduino_hal::delay_ms(10);
@@ -74,7 +78,7 @@ static CONSOLE: interrupt::Mutex<RefCell<Option<Console>>> =
     }
 
 
-fn oximeter_handler<E:ufmt::uDebug>(d:&max3010x::Error<E>){
+fn oximeter_error_handler<E:ufmt::uDebug>(d:&max3010x::Error<E>){
     match d {
       max3010x::Error::I2C(_e) =>{
           println!( "{:?}", _e);

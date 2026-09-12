@@ -1,38 +1,26 @@
-// {
-//   "languages": {
-//     "Rust": {
-//       "language_servers": [
-//         "rust-analyzer"
-//       ]
-//     }
-//   },
-//   "lsp": {
-//     "rust-analyzer": {
-//       "initialization_options": {
-//         "cargo": {
-//         },
-//         "check": {
-//           "workspace": false
-//         },
-//         "cfg": {
-//           "setTest": false
-//         }
-//       }
-//     },
-//     "arduino-language-server": {
-//       "settings": {
-//         "autoCreateConfig": true
-//       }
-//     }
-//   }
-// }
 {
+  "languages": {
+    "Rust": {
+      "language_servers": [
+        "!rust-analyzer"
+      ]
+    }
+  },
   "lsp": {
     "rust-analyzer": {
       "initialization_options": {
-        "cargo": {
-          // "target": ""
+        "cargo": {},
+        "check": {
+          "workspace": false
+        },
+        "cfg": {
+          "setTest": false
         }
+      }
+    },
+    "arduino-language-server": {
+      "settings": {
+        "autoCreateConfig": true
       }
     }
   }
