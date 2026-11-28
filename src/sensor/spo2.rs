@@ -18,7 +18,7 @@ impl SpO2Calculator {
     /// 256 - NUMERATOR_ALPHA
     const ONE_MINUS_NUMERATOR_ALPHA: u8 = 32;
 
-    pub(crate) fn init() -> Self {
+    pub fn init() -> Self {
         Self {
             last_sample: 0,
             current_sample: 0,
@@ -27,7 +27,7 @@ impl SpO2Calculator {
     }
 
     #[inline(always)]
-    pub(crate) fn update(&mut self, sample: u32) {
+    pub fn update(&mut self, sample: u32) {
         self.current_sample = sample;
         if !self.is_initialized {
             self.last_sample = sample;

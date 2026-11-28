@@ -1,9 +1,9 @@
 mod beat_detector;
 mod spo2;
 
-use spo2::SpO2Calculator;
-use embedded_hal::i2c::I2c;
 use beat_detector::BeatDetector;
+use embedded_hal::i2c::I2c;
+pub use spo2::SpO2Calculator;
 pub struct Sensor {
     ir: SpO2Calculator,
     red: SpO2Calculator,
@@ -32,8 +32,10 @@ impl Sensor {
         let ac_ir = self.ir.ac() as u32;
         let dc_ir = self.ir.dc() as u32;
         // calculate min max to get heartbeat
-        // self.beat_detector.update(dc_ir);
-        self.r = (ac_red.saturating_mul(dc_ir)).saturating_div(dc_red.saturating_mul(ac_ir));
+        if ac_red != 0 && ac_ir != 0 && dc_ir != 0 && dc_red != 0 {
+            self.beat_detector.update(dc_ir);
+            self.r = (ac_red.saturating_mul(dc_ir)).saturating_div(dc_red.saturating_mul(ac_ir));
+        }
     }
 
     pub fn ir(&self) -> &SpO2Calculator {
@@ -49,7 +51,7 @@ impl Sensor {
         110 - 25 * self.r
     }
 
-    pub fn beat(&self)->u32 {
+    pub fn beat(&self) -> u32 {
         self.beat_detector.get_beat()
     }
 }
