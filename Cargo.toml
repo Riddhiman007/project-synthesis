@@ -19,7 +19,6 @@ max3010x = "0.2.0"
 avr-device = { version = "0.8.1", features = ["atmega328p"] }
 embedded-hal-bus = "0.3.0"
 lcd-lcm1602-i2c = "0.3.0"
-libm = "0.2.16"
 
 [dependencies.arduino-hal]
 git = "https://github.com/rahix/avr-hal"

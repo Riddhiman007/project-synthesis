@@ -1,6 +1,7 @@
 #![no_std]
 #![no_main]
 #![feature(abi_avr_interrupt)]
+#![feature(core_intrinsics)]
 
 use avr_device::interrupt;
 use core::cell::RefCell;
@@ -117,7 +118,7 @@ fn main() -> ! {
                 }
             }
         }
-        arduino_hal::delay_ms(10);
+        // arduino_hal::delay_ms(10);
     }
 
     // let mut fifo_data = [0u32; 2];

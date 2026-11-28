@@ -113,14 +113,15 @@ pub fn calculate_spo2(red_buf: &[u32], ir_buf: &[u32]) -> Option<f32> {
         })
         .sum();
 
-    let ac_red = libm::sqrtf(ac_red_sq_sum / n); // Use .sqrt() if using std
-    let ac_ir = libm::sqrtf(ac_ir_sq_sum / n);
-
+    let ac_red = unsafe { core::intrinsics::sqrtf32(ac_red_sq_sum / n) }; // Use .sqrt() if using std
+    let ac_ir = unsafe { core::intrinsics::sqrtf32(ac_ir_sq_sum / n) };
+    // let ac_red = libm::sqrtf(ac_red_sq_sum / n);
+    // let ac_ir = libm::sqrtf(ac_ir_sq_sum / n);
     // 3. Ratio of Ratios (R)
     let r = (ac_red / dc_red) / (ac_ir / dc_ir);
 
     // 4. Maxim Quadratic Calibration Curve
     let spo2 = -45.060 * (r * r) + 30.354 * r + 94.845;
-
+    // Some(spo2)
     Some(spo2.clamp(0.0, 100.0))
 }
