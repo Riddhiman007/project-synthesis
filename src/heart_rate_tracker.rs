@@ -8,7 +8,7 @@ pub struct HeartRateTracker {
 }
 
 impl HeartRateTracker {
-    pub const fn new() -> Self {
+    pub const fn init() -> Self {
         Self {
             dc_estimate: 0,
             ac_filtered: 0,
@@ -78,50 +78,4 @@ impl HeartRateTracker {
             None
         }
     }
-}
-
-/// Calculates SpO2 percentage from a buffer of raw masked Red and IR samples.
-/// Recommended buffer size: 100 to 200 samples (1–2 seconds at 100Hz).
-pub fn calculate_spo2(red_buf: &[u32], ir_buf: &[u32]) -> Option<f32> {
-    let n = red_buf.len() as f32;
-    if n == 0.0 || red_buf.len() != ir_buf.len() {
-        return None;
-    }
-
-    // 1. Calculate DC (Mean)
-    let dc_red = red_buf.iter().map(|&x| x as f32).sum::<f32>() / n;
-    let dc_ir = ir_buf.iter().map(|&x| x as f32).sum::<f32>() / n;
-
-    // Finger-off check (adjust threshold based on your ~104 baseline)
-    if dc_ir < 5_000.0 || dc_red < 5_000.0 {
-        return None;
-    }
-
-    // 2. Calculate AC (RMS of signal minus DC)
-    let ac_red_sq_sum: f32 = red_buf
-        .iter()
-        .map(|&x| {
-            let diff = (x as f32) - dc_red;
-            diff * diff
-        })
-        .sum();
-    let ac_ir_sq_sum: f32 = ir_buf
-        .iter()
-        .map(|&x| {
-            let diff = (x as f32) - dc_ir;
-            diff * diff
-        })
-        .sum();
-
-    let ac_red = unsafe { core::intrinsics::sqrtf32(ac_red_sq_sum / n) }; // Use .sqrt() if using std
-    let ac_ir = unsafe { core::intrinsics::sqrtf32(ac_ir_sq_sum / n) };
-    // let ac_red = libm::sqrtf(ac_red_sq_sum / n);
-    // let ac_ir = libm::sqrtf(ac_ir_sq_sum / n);
-    // 3. Ratio of Ratios (R)
-    let r = (ac_red / dc_red) / (ac_ir / dc_ir);
-
-    // 4. Maxim Quadratic Calibration Curve
-    let spo2 = -45.060 * (r * r) + 30.354 * r + 94.845;
-    // Some(spo2)
-    Some(spo2.clamp(0.0, 100.0))
 }
