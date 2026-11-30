@@ -8,7 +8,7 @@
 use avr_device::interrupt;
 use core::cell::RefCell;
 use millis::millis_init;
-use oximeter::Oximeter;
+use oximeter::{FixedBatchOximter, Oximeter};
 use panic_halt as _;
 mod heart_rate_tracker;
 mod lcd_writer;
@@ -51,8 +51,7 @@ fn main() -> ! {
 
     let sensor =
         max3010x::Max3010x::new_max30102(embedded_hal_bus::i2c::RefCellDevice::new(&i2c_ref));
-    let mut oximeter: Oximeter<'_, _, arduino_hal::Delay, WINDOW_SIZE> =
-        Oximeter::init(sensor, &mut lcd);
+    let mut oximeter = FixedBatchOximter::<'_, _, WINDOW_SIZE>::init(sensor, &mut lcd);
     oximeter.config_sensor(|sensor| {
         let res = sensor
             .get_revision_id()
