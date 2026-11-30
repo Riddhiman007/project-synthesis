@@ -28,7 +28,6 @@ fn main() -> ! {
     let serial = arduino_hal::default_serial!(dp, pins, 57600);
     put_console(serial);
 
-
     millis_init(dp.TC0);
     unsafe {
         avr_device::interrupt::enable();
@@ -45,7 +44,7 @@ fn main() -> ! {
     let mut lcd_i2c = embedded_hal_bus::i2c::RefCellDevice::new(&i2c_ref);
     let mut lcd = lcd_lcm1602_i2c::sync_lcd::Lcd::new(&mut lcd_i2c, &mut delay)
         .with_address(LCD_ADDRESS)
-        .with_cursor_on(true) // no visible cursos
+        .with_cursor_on(false) // no visible cursos
         .with_rows(2) // two rows
         .init()
         .unwrap();
@@ -60,8 +59,8 @@ fn main() -> ! {
             .inspect_err(oximeter_error_handler)
             .unwrap();
         let _ = sensor.clear_fifo();
-        println!("{}", res);
-        let _ = sensor.set_pulse_amplitude(max3010x::Led::All, 0x1F);
+        println!("Revision id: {}", res);
+        let _ = sensor.set_pulse_amplitude(max3010x::Led::All, 120);
         let _ = sensor.set_adc_range(max3010x::AdcRange::Fs16k);
         let _ = sensor.set_sampling_rate(max3010x::SamplingRate::Sps50);
         let _ = sensor.set_pulse_width(max3010x::LedPulseWidth::Pw411);
@@ -70,7 +69,6 @@ fn main() -> ! {
     loop {
         oximeter.update();
     }
-
 }
 
 pub fn oximeter_error_handler<E: ufmt::uDebug>(d: &max3010x::Error<E>) {
@@ -98,6 +96,7 @@ macro_rules! print {
     };
 }
 
+// fn entry(&mut Lcd)
 #[macro_export]
 macro_rules! println {
     ($($t:tt)*) => {
