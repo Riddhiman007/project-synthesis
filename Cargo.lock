@@ -12,6 +12,19 @@ dependencies = [
 ]
 
 [[package]]
+name = "algorithms"
+version = "0.1.0"
+dependencies = [
+ "arduino-hal",
+ "embedded-hal 1.0.0",
+ "libm",
+ "max3010x",
+ "oximeter-core",
+ "ufmt",
+ "utils",
+]
+
+[[package]]
 name = "anyhow"
 version = "1.0.103"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -415,6 +428,12 @@ dependencies = [
 ]
 
 [[package]]
+name = "libm"
+version = "0.2.16"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "b6d2cec3eae94f9f509c767b45932f1ada8350c4bdb85af2fcab4a3c14807981"
+
+[[package]]
 name = "litemap"
 version = "0.8.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -471,6 +490,18 @@ name = "once_cell"
 version = "1.21.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "9f7c3e4beb33f85d45ae3e3a1792185706c8e16d043238c593331cc7cd313b50"
+
+[[package]]
+name = "oximeter-core"
+version = "0.1.0"
+dependencies = [
+ "arduino-hal",
+ "avr-device",
+ "embedded-hal 1.0.0",
+ "lcd-lcm1602-i2c",
+ "max3010x",
+ "ufmt",
+]
 
 [[package]]
 name = "panic-halt"
@@ -564,6 +595,7 @@ dependencies = [
 name = "pulse-oximeter"
 version = "0.1.0"
 dependencies = [
+ "algorithms",
  "arduino-hal",
  "avr-device",
  "embedded-hal 1.0.0",
@@ -571,8 +603,10 @@ dependencies = [
  "lcd-lcm1602-i2c",
  "max3010x",
  "nb 1.1.0",
+ "oximeter-core",
  "panic-halt",
  "ufmt",
+ "utils",
 ]
 
 [[package]]
@@ -918,6 +952,15 @@ name = "utf8_iter"
 version = "1.0.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "b6c140620e7ffbb22c2dee59cafe6084a59b5ffc27a8859a5f0d494b5d52b6be"
+
+[[package]]
+name = "utils"
+version = "0.1.0"
+dependencies = [
+ "arduino-hal",
+ "avr-device",
+ "ufmt",
+]
 
 [[package]]
 name = "vcell"

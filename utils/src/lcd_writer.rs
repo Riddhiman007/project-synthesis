@@ -1,17 +1,17 @@
-pub(crate) struct LcdLine {
+pub struct LcdLine {
     pub(crate) buf: [u8; 16],
     pub(crate) pos: usize,
 }
 
 impl LcdLine {
-    pub(crate) fn new() -> Self {
+    pub fn new() -> Self {
         Self {
             buf: [b' '; 16], // Pre-fill with spaces to automatically clear old text
             pos: 0,
         }
     }
 
-    pub(crate) fn as_str(&self) -> &str {
+    pub fn as_str(&self) -> &str {
         core::str::from_utf8(&self.buf).unwrap_or("                ")
     }
 }

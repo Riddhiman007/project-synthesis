@@ -5,6 +5,20 @@ authors = ["Riddhiman007 <91105040+Ridhiman007@users.noreply.github.com>"]
 edition = "2024"
 license = "MIT OR Apache-2.0"
 
+[workspace]
+members = ["algorithms", "oximeter-core", "utils"]
+
+[workspace.dependencies]
+embedded-hal-bus = "0.3.0"
+lcd-lcm1602-i2c = "0.3.0"
+ufmt = "0.2.0"
+embedded-hal = "1.0"
+max3010x = "0.2.0"
+avr-device = { version = "0.8.1", features = ["atmega328p"] }
+algorithms = { path = "./algorithms" }
+oximeter-core = { path = "./oximeter-core" }
+utils = { path = "./utils" }
+
 [[bin]]
 name = "pulse-oximeter"
 test = false
@@ -12,15 +26,19 @@ bench = false
 
 [dependencies]
 panic-halt = "1.0.0"
-ufmt = "0.2.0"
+ufmt = { workspace = true }
 nb = "1.1.0"
-embedded-hal = "1.0"
-max3010x = "0.2.0"
-avr-device = { version = "0.8.1", features = ["atmega328p"] }
-embedded-hal-bus = "0.3.0"
-lcd-lcm1602-i2c = "0.3.0"
+embedded-hal = { workspace = true }
+max3010x = { workspace = true }
+avr-device = { workspace = true }
+embedded-hal-bus = { workspace = true }
+lcd-lcm1602-i2c = { workspace = true }
+arduino-hal = { workspace = true }
+algorithms = { workspace = true }
+oximeter-core = { workspace = true }
+utils = { workspace = true }
 
-[dependencies.arduino-hal]
+[workspace.dependencies.arduino-hal]
 git = "https://github.com/rahix/avr-hal"
 rev = "e5c8f37fe48419956e722490a82b9ca9b9fc61a2"
 features = ["arduino-uno"]

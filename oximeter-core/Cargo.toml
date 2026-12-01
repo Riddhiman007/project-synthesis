@@ -1,0 +1,12 @@
+[package]
+name = "oximeter-core"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+ufmt = { workspace = true }
+embedded-hal = { workspace = true }
+max3010x = { workspace = true }
+avr-device = { workspace = true }
+lcd-lcm1602-i2c = { workspace = true }
+arduino-hal = { workspace = true }

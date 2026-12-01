@@ -1,0 +1,17 @@
+[package]
+name = "algorithms"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+oximeter-core = { workspace = true }
+embedded-hal = { workspace = true }
+utils = { workspace = true }
+ufmt = { workspace = true }
+max3010x = { workspace = true }
+arduino-hal = { workspace = true }
+libm = "0.2.16"
+
+[features]
+default = ["fixed-window"]
+fixed-window = []

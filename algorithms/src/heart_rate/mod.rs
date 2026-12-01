@@ -1,4 +1,6 @@
-pub struct HeartRateTracker {
+use oximeter_core::ImplHeartRateTracker;
+
+pub struct DefaultHeartRateTracker {
     pub(crate) dc_estimate: i32,
     pub(crate) ac_filtered: i32,
     pub(crate) prev_ac: i32,
@@ -7,7 +9,7 @@ pub struct HeartRateTracker {
     pub(crate) bpm_avg: u32,
 }
 
-impl HeartRateTracker {
+impl DefaultHeartRateTracker {
     pub const fn init() -> Self {
         Self {
             dc_estimate: 0,
@@ -77,5 +79,11 @@ impl HeartRateTracker {
         } else {
             None
         }
+    }
+}
+
+impl ImplHeartRateTracker for DefaultHeartRateTracker {
+    fn update_heart_rate(&mut self, ir: u32, now_ms: u32) -> Option<u32> {
+        self.update(ir, now_ms)
     }
 }
